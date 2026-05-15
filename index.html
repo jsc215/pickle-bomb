@@ -8,15 +8,13 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       background: #0a0a0a;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
       font-family: 'Courier New', monospace;
       overflow: hidden;
+      width: 100vw;
+      height: 100vh;
     }
     #game-container {
-      position: relative;
+      position: absolute;
       width: 1200px;
       height: 700px;
     }
@@ -200,6 +198,21 @@
   <div id="msg"></div>
 </div>
 
+<script>
+  (function () {
+    function fitGame() {
+      var c = document.getElementById('game-container');
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var s = Math.min(1, vw / 1200, vh / 700);
+      c.style.transform = 'scale(' + s + ')';
+      c.style.transformOrigin = '0 0';
+      c.style.left = Math.round((vw - 1200 * s) / 2) + 'px';
+      c.style.top = Math.round((vh - 700 * s) / 2) + 'px';
+    }
+    window.addEventListener('resize', fitGame);
+    document.addEventListener('DOMContentLoaded', fitGame);
+  })();
+</script>
 <script src="game.js"></script>
 </body>
 </html>
